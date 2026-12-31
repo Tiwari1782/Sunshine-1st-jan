@@ -578,10 +578,9 @@ button:disabled{opacity:.65;cursor:wait;transform:none}
 .fireworks{position:fixed;inset:0;pointer-events:none;z-index:0}
 .snowfall{position:fixed;inset:0;pointer-events:none;z-index:2}
 .sound{position:fixed;right:16px;bottom:16px;z-index:3}
-.music-toggle{position:fixed;right:16px;top:16px;z-index:4}
 .snowman{position:fixed;left:16px;bottom:16px;z-index:3;display:none}
 .read .snowman{display:block}
-.snowman,.sound,.music-toggle,.center button.quiet:not(.touch){
+.snowman,.sound,.center button.quiet:not(.touch){
   margin-top:0;
   background:rgba(7,11,26,.45);
   backdrop-filter:blur(6px);
@@ -595,7 +594,7 @@ button:disabled{opacity:.65;cursor:wait;transform:none}
   opacity:.72;
   text-decoration:none;
 }
-.snowman:hover,.sound:hover,.music-toggle:hover,.center button.quiet:not(.touch):hover{
+.snowman:hover,.sound:hover,.center button.quiet:not(.touch):hover{
   opacity:1;
   background:rgba(12,18,40,.72);
   border-color:var(--gold);

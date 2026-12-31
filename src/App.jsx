@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { playMusic } from './music.js';
+import { playMusic, subscribeMusic, toggleMusic } from './music.js';
 import Snow from './Snow.jsx';
 import London from './London.jsx';
 import Fireworks from './Fireworks.jsx';
@@ -52,12 +52,28 @@ const Envelope = ({ open, cracked = false }) => (
   </div>
 );
 
+function MusicToggle() {
+  const [state, setState] = useState({ playing: false, muted: false });
+  useEffect(() => subscribeMusic(setState), []);
+  return (
+    <button
+      type="button"
+      className="music-toggle"
+      onClick={toggleMusic}
+      aria-label={state.playing && !state.muted ? 'Mute music' : 'Play music'}
+    >
+      {state.playing && !state.muted ? '♪ Playing' : '♪ Play music'}
+    </button>
+  );
+}
+
 export default function App() {
   const id = new URLSearchParams(location.search).get('l');
   return (
     <main>
       <London />
       <Snow />
+      <MusicToggle />
       {id ? <Reader id={id} /> : <Compose />}
     </main>
   );

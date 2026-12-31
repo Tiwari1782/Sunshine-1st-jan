@@ -41,15 +41,19 @@ function fadeToCurrent() {
     for (const [k, a] of Object.entries(tracks)) {
       const isTarget = !muted && Number(k) === current;
       const goal = isTarget ? 0.75 : 0;
-      let vol = 0;
       try {
-        vol = a.volume;
-        const next = Math.max(0, Math.min(1, vol + Math.sign(goal - vol) * 0.05));
-        a.volume = Math.abs(goal - next) < 0.05 ? goal : next;
+        const before = a.volume;
+        const step = Math.max(0, Math.min(1, before + Math.sign(goal - before) * 0.05));
+        const desired = Math.abs(goal - step) < 0.05 ? goal : step;
+        a.volume = desired;
+        // iOS Safari silently ignores volume writes (stays read-only at 1)
+        if (Math.abs(desired - before) > 0.01 && Math.abs(a.volume - before) < 0.001) {
+          if (!isTarget) a.pause();
+          continue;
+        }
         if (a.volume !== goal) done = false;
         if (!isTarget && a.volume === 0) a.pause();
       } catch {
-        // Fallback for browsers where volume is read-only
         if (!isTarget) a.pause();
       }
     }
